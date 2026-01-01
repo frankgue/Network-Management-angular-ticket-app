@@ -1,3 +1,16 @@
+<div>
+  <ul>
+    @for (ticket  of tickets; track ticket.id) {
+      <li>
+        <app-ticket [data]="ticket" (closeTicketEvent)="onCloseTicket(ticket.id)"/>
+      </li>
+    } @empty {
+      <p>No Tickets available.</p>
+    }
+  </ul>
+</div>
+
+
 <div id="status">
-  <app-ticket />
+  <app-new-ticket (addTicketEvent)="onAddTicket($event)" />
 </div>
